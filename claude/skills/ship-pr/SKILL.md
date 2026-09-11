@@ -13,8 +13,8 @@ description: >-
 
 # Ship a PR
 
-The wrap-up half of a session. Commits carry the reasoning, the PR body carries
-the evidence.
+The wrap-up half of a session. Commits carry the reasoning, the tests carry the
+evidence, and the PR body stays short.
 
 ## 1. Before you commit
 
@@ -38,7 +38,7 @@ One concern per commit. Each commit builds, and its body says *why*.
 - **Refactor separate from behaviour change**, refactor first, labelled "no
   behaviour change".
 - Test separate from fix is fine; the repro-test-first flow may pair them — see
-  the `repro-test-first` skill, and say in the PR which you did.
+  the `repro-test-first` skill.
 - Generated code, `gofmt`-only churn and dependency bumps get their own commit.
 
 Splitting an already-dirty tree — no `git add -p` here, no TTY for interactive
@@ -115,28 +115,33 @@ gh pr create --draft --base main --title "fix(rag): …" --body-file /tmp/pr.md
 ```
 
 ```markdown
-## What          one paragraph: the change and the symptom it addresses
-## Why           the mechanism, with `pkg/llm/node.go:4959` references
-## How           what the diff does; with >1 commit, list them:
-                 1. **refactor** — extract X. No behaviour change.
-                 2. **fix** — the real change, plus the regression test.
-## Testing       the evidence — see below
-## Out of scope  follow-ups deliberately left out
+## What?
+
+One or two sentences. Say what the change does and the symptom it removes.
+
+## Why?
+
+One or two sentences. Say the cause, with a `pkg/llm/node.go:4959` reference.
 
 Refs: [ENG-6686](https://linear.app/synthflow/issue/ENG-6686)
 ```
 
-`ENG-`/`VOI-`/`PRO-`/`TEL-` → `https://linear.app/synthflow/issue/<ID>`.
+**The body is 5 to 10 lines. Two sections, `## What?` and `## Why?`, and
+nothing else.** No How, no Testing, no Out of scope, no mermaid diagram, no
+bullet list. If the user asks for a diagram or a test log, add it then.
 
-**Testing is never vague.** Name commands and results: new test verified RED on
-`origin/main` and green here, `-race -count=2`, `make lint: 0 issues`, every
-pre-existing failure named as pre-existing. Real numbers, call UUIDs and log
-queries beat adjectives.
+**Write it in ASD-STE100 Simplified Technical English.** Short sentences,
+active voice, simple tenses, one word one meaning. No adjectives of praise. No
+contractions. Read `~/.claude/skills/simple-english/SKILL.md` for the rules.
 
-**Anything touching call flow, turn ordering or latency gets a mermaid
-`sequenceDiagram`** under `### Timeline of a <…> turn` — the user asks for this
-by name. Caller / Orchestrator / Planner LLM / KB / Answer LLM / TTS, `par … and
-…` for the overlapping legs. Worked example: `pr-body-template.md` beside this file.
+**Do not repeat what the code says.** The diff shows the code, the commits show
+the steps, the tests show the evidence. The body gives the reader the two
+things the diff cannot: the symptom, and the cause. Cut every sentence that a
+reviewer can get from the files.
+
+`ENG-`/`VOI-`/`PRO-`/`TEL-` → `https://linear.app/synthflow/issue/<ID>`. The
+`Refs:` line is a trailer, not a section, and it does not count in the line
+budget. Worked example: `pr-body-template.md` beside this file.
 
 ## 6. Draft → ready
 

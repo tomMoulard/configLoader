@@ -1,11 +1,11 @@
 *.bak*
-backups/
 .last-cleanup
+backups/
 cache/
 daemon.log
 daemon/
-gh-pr-status-cache.json
 file-history/
+gh-pr-status-cache.json
 history.jsonl
 jobs/
 logs/
@@ -20,3 +20,4 @@ state/
 tasks/
 telemetry/
 transcripts/
+usage-data/
