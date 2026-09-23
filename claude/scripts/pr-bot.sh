@@ -87,12 +87,22 @@ REBASE_TIMEOUT=180           # commit signing goes through 1Password; never hang
 PUSH_TIMEOUT=120
 SESSION_TIMEOUT=45m
 GH_TIMEOUT=180               # per gh log download
+GH_CALL_TIMEOUT=60           # every other gh call
+GIT_TIMEOUT=300              # every git call not already under a tighter timeout
 CLAUDE_BIN="${CLAUDE_BIN:-claude}"   # override to test the launch path with a stub
 AUTO_RERUN="${AUTO_RERUN:-1}"        # 0 = classify and report, never rerun
 
 # launchd hands us a bare PATH; claude, gh, git, jq and timeout all live outside it.
 PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.cargo/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export PATH
+
+# Every gh and git call gets a deadline.  Without one, a call that stalls -- a
+# flaky network, or a machine so loaded that this background job gets no CPU --
+# holds the tick lock for hours and no later tick runs.  `timeout` execs the
+# binary from PATH, never these functions, so the wrappers do not recurse, and
+# the explicit `timeout ... gh|git` calls below keep their own tighter limits.
+gh()  { timeout "$GH_CALL_TIMEOUT" gh "$@"; }
+git() { timeout "$GIT_TIMEOUT" git "$@"; }
 
 # commit.gpgsign=true + gpg.format=ssh means every rebased commit is re-signed by
 # 1Password's op-ssh-sign, which needs the per-boot launchd ssh-agent socket.  It
@@ -186,7 +196,7 @@ if [ "$mode" = migrate ]; then
 fi
 
 for bin in gh jq git timeout "$CLAUDE_BIN"; do
-  command -v "$bin" >/dev/null 2>&1 || { log "FATAL: $bin not found in PATH"; say "$bin not found"; exit 1; }
+  type -P "$bin" >/dev/null 2>&1 || { log "FATAL: $bin not found in PATH"; say "$bin not found"; exit 1; }
 done
 [ -f "$PROMPT_FILE" ] || { log "FATAL: prompt file missing: $PROMPT_FILE"; say "prompt file missing"; exit 1; }
 

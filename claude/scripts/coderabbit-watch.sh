@@ -24,12 +24,21 @@ LOCK_DIR="$STATE_DIR/.lock"
 MAX_PRS_PER_TICK=1     # one PR per tick: 30-min cadence, no thundering herd
 MAX_RUNS_PER_PR=5      # runaway guard, in case a fix keeps drawing new comments
 SESSION_TIMEOUT=45m
+GH_CALL_TIMEOUT=60     # every gh call
+GIT_TIMEOUT=300        # every git and wt call
 CLAUDE_BIN="${CLAUDE_BIN:-claude}"   # override to test the launch path with a stub
 RESOLVE_THREADS=1      # resolve the threads the session reports as addressed (0 = never)
 
 # launchd hands us a bare PATH; claude, gh, wt and jq all live outside it.
 PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.cargo/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export PATH
+
+# Every gh, git and wt call gets a deadline, so a stalled call cannot hold the
+# tick lock for hours.  `timeout` execs the binary from PATH, never these
+# functions, so the wrappers do not recurse.
+gh()  { timeout "$GH_CALL_TIMEOUT" gh "$@"; }
+git() { timeout "$GIT_TIMEOUT" git "$@"; }
+wt()  { timeout "$GIT_TIMEOUT" wt "$@"; }
 
 mkdir -p "$STATE_DIR" "$LOG_DIR"
 TICK_LOG="$LOG_DIR/tick.log"
@@ -60,8 +69,8 @@ if [ "$mode" = status ]; then
   exit 0
 fi
 
-for bin in gh jq wt "$CLAUDE_BIN"; do
-  command -v "$bin" >/dev/null 2>&1 || { log "FATAL: $bin not found in PATH"; say "$bin not found"; exit 1; }
+for bin in gh jq wt timeout "$CLAUDE_BIN"; do
+  type -P "$bin" >/dev/null 2>&1 || { log "FATAL: $bin not found in PATH"; say "$bin not found"; exit 1; }
 done
 
 # --- single instance -----------------------------------------------------------
