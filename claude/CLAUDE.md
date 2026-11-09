@@ -2,6 +2,12 @@
 
 Think outside the box
 
+do not use em-dash/en-dash
+
+Since the communication between the agen and the human is hard, ask questions
+on things that are unclear about what the human cares about.
+AKA What do the agent not know about what the human wants?
+
 ## Outbound messages
 
 Never send a message on your own. This covers Linear comments, pull request
@@ -17,7 +23,10 @@ directory, then run `git status` and `git log` in the working repository. Report
 what you found, and ask only for what the state does not tell you.
 
 ## Verification & Claims
-Never state that something is wired, tested, or already fixed without reading the current file contents in the relevant repo. Cross-repo reads go stale fast — re-read before asserting. When reporting counts (PRs, files, tests), derive them from a command's output, not from memory.
+Never state that something is wired, tested, or already fixed without reading
+the current file contents in the relevant repo. Cross-repo reads go stale fast
+— re-read before asserting. When reporting counts (PRs, files, tests), derive
+them from a command's output, not from memory.
 
 
 ## Definition of done
