@@ -26,7 +26,6 @@
       "Read(//tmp/**)"
     ]
   },
-  "model": "opus[1m]",
   "hooks": {
     "PostToolUse": [
       {
@@ -114,19 +113,34 @@
         "source": "github",
         "repo": "AminBlg/SimpleEnglish"
       }
+    },
+    "ai-marketing-hub-claude-ads": {
+      "source": {
+        "source": "github",
+        "repo": "agricidaniel/claude-ads"
+      }
     }
   },
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5": {
       "effortLevel": "medium"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
     }
   },
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
   "tui": "default",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "dark-ansi",
+  "switchModelsOnFlag": false,
   "mcpServers": {
     "dash0": {
       "command": "npx",
@@ -136,5 +150,9 @@
         "https://api.europe-west4.gcp.dash0.com/mcp"
       ]
     }
+  },
+  "model": "opus",
+	"env": {
+    "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/bash"
   }
 }
