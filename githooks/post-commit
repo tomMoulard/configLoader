@@ -1,6 +1,8 @@
 #!/bin/bash
 
-# Remove Co-authored-by trailers after Git creates a commit.
+# Remove Co-authored-by trailers and Claude Code session links
+# (Claude-Session: https://claude.ai/code/session_...) after Git creates a
+# commit.
 #
 # This intentionally runs post-commit so tools may write their default commit
 # message first, then the hook rewrites only the commit message. The amend uses
@@ -23,12 +25,12 @@ trap cleanup EXIT
 
 git log -1 --format=%B >"${original_message}" || exit 0
 
-if ! grep -Eiq '^[[:space:]]*co-authored-by:[[:space:]]*' "${original_message}"; then
+if ! grep -Eiq '^[[:space:]]*co-authored-by:[[:space:]]*|claude\.ai/code/session_' "${original_message}"; then
 	exit 0
 fi
 
 awk '
-	tolower($0) ~ /^[[:space:]]*co-authored-by:[[:space:]]*/ {
+	tolower($0) ~ /^[[:space:]]*co-authored-by:[[:space:]]*/ || tolower($0) ~ /claude\.ai\/code\/session_/ {
 		removed = 1
 		next
 	}
@@ -47,7 +49,7 @@ awk '
 		}
 	}
 ' "${original_message}" >"${filtered_message}" || {
-	echo "post-commit: skipped removing Co-authored-by trailers; filtered message was empty" >&2
+	echo "post-commit: skipped removing Co-authored-by and Claude-Session trailers; filtered message was empty" >&2
 	exit 0
 }
 
@@ -61,10 +63,10 @@ if ! CONFIGLOADER_STRIP_COAUTHORS_RUNNING=1 git commit \
 	--no-verify \
 	--cleanup=verbatim \
 	-F "${filtered_message}" >/dev/null; then
-	echo "post-commit: failed to remove Co-authored-by trailers; commit was left unchanged" >&2
+	echo "post-commit: failed to remove Co-authored-by and Claude-Session trailers; commit was left unchanged" >&2
 	exit 0
 fi
 
-echo "post-commit: removed Co-authored-by trailers from the commit message" >&2
+echo "post-commit: removed Co-authored-by and Claude-Session trailers from the commit message" >&2
 
 # vim:ft=bash
