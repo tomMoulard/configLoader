@@ -1,13 +1,63 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "theme": "system",
+  "plugin": [
+    "opencode-gemini-auth@latest",
+    "opencode-anthropic-auth@latest",
+    "oh-my-openagent@latest"
+  ],
   "lsp": {
     "golangci-lint": {
-      "command": [ "go", "run", "github.com/nametake/golangci-lint-langserver@latest" ],
+      "command": [
+        "go",
+        "run",
+        "github.com/nametake/golangci-lint-langserver@latest"
+      ],
       "extensions": [
         ".go",
         ".mod"
       ]
     }
   },
+  "mcp": {
+    "github": {
+      "headers": {
+        "Authorization": "Bearer {env:GITHUB_MCP_TOKEN}"
+      },
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "linear": {
+      "command": [
+        "npx",
+        "-y",
+        "mcp-server-linear"
+      ],
+      "environment": {
+        "LINEAR_ACCESS_TOKEN": "{env:LINEAR_ACCESS_TOKEN}",
+        "TOOL_PREFIX": "synthflow"
+      },
+      "type": "local"
+    },
+    "honeycomb": {
+      "type": "local",
+      "command": [
+        "npx",
+        "--args",
+        "mcp-remote",
+        "https://mcp.honeycomb.io/mcp"
+      ]
+    },
+    "grafana": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "mcp-grafana",
+        "--disable-write"
+      ],
+      "environment": {
+        "GRAFANA_URL": "{env:GRAFANA_URL}",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "{env:GRAFANA_SERVICE_ACCOUNT_TOKEN}"
+      }
+    }
+  }
 }

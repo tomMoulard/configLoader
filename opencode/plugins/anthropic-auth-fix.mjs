@@ -46,7 +46,7 @@ try {
 }
 
 if (auth.anthropic?.refresh) {
-  console.log("Attempting token refresh...");
+  console.log("Attempting token refresh...", `(expires in ${Math.round((auth.anthropic.expires - Date.now()) / 60000)} minutes)`);
   const refreshResult = await fetch(
     "https://console.anthropic.com/v1/oauth/token",
     {
