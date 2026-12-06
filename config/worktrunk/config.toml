@@ -8,7 +8,10 @@ command = "CLAUDECODE= MAX_THINKING_TOKENS=0 claude -p --model=haiku --tools='' 
 
 [post-switch]
 # post-create is a list of commands to run after creating a worktree
+# zoxide is to add the new worktree path to zoxide.
 zoxide = "zoxide add {worktree_path}"
+# env is to copy the .env file from the root of the repository to the new worktree path.
+env = "cp ../../.env ."
 
 [post-remove]
 # post-remove is a list of commands to run after removing a worktree
