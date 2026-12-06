@@ -73,13 +73,15 @@ function _cleanup_tem_set_x() {
 
 function upgrade_OSx() {
 	set -x
-	sudo rm -rf /opt/homebrew/lib/node_modules/corepack # to properly install node
-	brew upgrade --greedy-latest
-	brew upgrade --cask --greedy
+	rm -rf /opt/homebrew/lib/node_modules/corepack # to properly install node
+	brew update
+	brew upgrade --greedy-latest --no-ask
+	brew upgrade --cask --greedy --no-ask
+	brew cleanup
 	rustup update stable # update rust version
 	cargo install-update -a
-	sudo npm update --location=global
-	sudo n latest
+	npm update --location=global
+	n latest
 	nvim --headless "+Lazy! sync" +qa
 	go run github.com/nao1215/gup@latest update
 	set +x
