@@ -9,3 +9,8 @@ CLAUDE.md
 AGENTS.md
 GEMINI.md
 coderabbit-*.log
+coderabbit-*.md
+.worktrees
+.omx
+.atteler
+*/.DS_Store
