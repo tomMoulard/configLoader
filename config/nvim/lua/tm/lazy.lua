@@ -55,14 +55,14 @@ local plugins = {
 		"hrsh7th/nvim-cmp",
 		lazy = false,
 		dependencies = {
-			"folke/lazydev.nvim",                   -- docs and completion for the nvim lua API.
-			"hrsh7th/cmp-buffer",                   -- autocomplete strings in buffer.
-			"hrsh7th/cmp-cmdline",                  -- nvim-cmp source for vim's cmdline.
-			"hrsh7th/cmp-nvim-lsp",                 -- nvim-cmp source for neovim's built-in language server client.
-			"hrsh7th/cmp-nvim-lsp-signature-help",  -- nvim-cmp source for displaying function signatures with the current parameter emphasized.
-			"hrsh7th/cmp-nvim-lua",                 -- nvim-cmp source for neovim Lua API.
-			"hrsh7th/cmp-path",                     -- autocomplete file paths.
-			"ray-x/cmp-treesitter",                 -- nvim-cmp source for treesitter nodes.
+			"folke/lazydev.nvim",               -- docs and completion for the nvim lua API.
+			"hrsh7th/cmp-buffer",               -- autocomplete strings in buffer.
+			"hrsh7th/cmp-cmdline",              -- nvim-cmp source for vim's cmdline.
+			"hrsh7th/cmp-nvim-lsp",             -- nvim-cmp source for neovim's built-in language server client.
+			"hrsh7th/cmp-nvim-lsp-signature-help", -- nvim-cmp source for displaying function signatures with the current parameter emphasized.
+			"hrsh7th/cmp-nvim-lua",             -- nvim-cmp source for neovim Lua API.
+			"hrsh7th/cmp-path",                 -- autocomplete file paths.
+			"ray-x/cmp-treesitter",             -- nvim-cmp source for treesitter nodes.
 		},
 	},
 
@@ -143,6 +143,14 @@ local plugins = {
 
 	-- diff on two parts of text
 	{ "andrewradev/linediff.vim" },
+
+	-- markdown table formater
+	{
+		"Hello-LuisWu/markdown-table.nvim",
+		config = function()
+			require("markdown_table").setup({})
+		end,
+	}
 }
 
 local opts = { -- Lazy options

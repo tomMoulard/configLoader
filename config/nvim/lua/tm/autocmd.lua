@@ -51,7 +51,7 @@ vim.api.nvim_create_autocmd(event.BufReadPost, {
 
 -- Set relativenumber when entering insert mode {{{
 vim.opt.relativenumber = false
-vim.api.nvim_create_autocmd({event.InsertEnter}, {
+vim.api.nvim_create_autocmd({ event.InsertEnter }, {
 	desc = "Set relativenumber when entering insert mode",
 	pattern = { "*" },
 	callback = function()
@@ -59,7 +59,7 @@ vim.api.nvim_create_autocmd({event.InsertEnter}, {
 	end,
 })
 
-vim.api.nvim_create_autocmd({event.InsertLeave}, {
+vim.api.nvim_create_autocmd({ event.InsertLeave }, {
 	desc = "Set norelativenumber when exiting insert mode",
 	pattern = { "*" },
 	callback = function()
@@ -70,7 +70,7 @@ vim.api.nvim_create_autocmd({event.InsertLeave}, {
 
 -- <c-w>= on resize {{{
 -- See :help CTRL-W_= for more information
-vim.api.nvim_create_autocmd({event.WinResized}, {
+vim.api.nvim_create_autocmd({ event.WinResized }, {
 	desc = "Equalize window sizes when resizing",
 	pattern = { "*" },
 	callback = function()
@@ -81,13 +81,13 @@ vim.api.nvim_create_autocmd({event.WinResized}, {
 
 -- Custom filetypes for sites {{{
 vim.api.nvim_create_autocmd(event.BufEnter, {
-    pattern = "*.mod",
-    command = "set filetype=gomod"
+	pattern = "*.mod",
+	command = "set filetype=gomod"
 })
 
-vim.api.nvim_create_autocmd({event.BufEnter, event.BufNewFile}, {
-    pattern = "*.mdx",
-    command = "set filetype=mdx"
+vim.api.nvim_create_autocmd({ event.BufEnter, event.BufNewFile }, {
+	pattern = "*.mdx",
+	command = "set filetype=mdx"
 })
 -- }}}
 
