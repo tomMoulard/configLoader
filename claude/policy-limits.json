@@ -1,9 +1,12 @@
 {
   "restrictions": {
-    "allow_cobalt_plinth_alkanet": {
+    "allow_connector_file_downloads": {
       "allowed": false
     },
-    "allow_connector_file_downloads": {
+    "allow_connector_file_uploads": {
+      "allowed": false
+    },
+    "allow_computer_use": {
       "allowed": false
     },
     "enforce_web_search_mcp_isolation": {

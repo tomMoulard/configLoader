@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/bash"
+  },
   "attribution": {
     "commit": "",
     "pr": ""
@@ -16,7 +19,6 @@
       "Bash(grep *)",
       "Bash(kubectl *)",
       "Bash(make *)",
-      "Bash(python3 *)",
       "Bash(sort *)",
       "Bash(terraform fmt *)",
       "Bash(terraform init *)",
@@ -26,6 +28,7 @@
       "Read(//tmp/**)"
     ]
   },
+  "model": "opus",
   "hooks": {
     "PostToolUse": [
       {
@@ -77,6 +80,15 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -92,6 +104,9 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
   "statusLine": {
     "type": "command",
     "command": "bash /Users/tommoulard/.claude/statusline-command.sh"
@@ -105,7 +120,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "posthog@claude-plugins-official": true,
-    "simple-english@simple-english": true
+    "simple-english@simple-english": true,
+    "rtest@rtest": true
   },
   "extraKnownMarketplaces": {
     "simple-english": {
@@ -119,6 +135,12 @@
         "source": "github",
         "repo": "agricidaniel/claude-ads"
       }
+    },
+    "rtest": {
+      "source": {
+        "source": "github",
+        "repo": "tomMoulard/rtest"
+      }
     }
   },
   "effortLevel": "xhigh",
@@ -130,17 +152,35 @@
       "effortLevel": "medium"
     },
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
   "tui": "default",
+  "prefersReducedMotion": true,
+  "timeFormat": "24-hour",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "dark-ansi",
+  "editorMode": "normal",
   "switchModelsOnFlag": false,
+  "terminalProgressBarEnabled": true,
+  "remoteControlAtStartup": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(wt merge --no-squash:*)",
+      "Bash(gofmt:*)",
+      "Bash(golangci-lint run:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(kubectl delete:*) in namespace production",
+      "Bash(argocd app delete:*)"
+    ]
+  },
   "mcpServers": {
     "dash0": {
       "command": "npx",
@@ -150,9 +190,5 @@
         "https://api.europe-west4.gcp.dash0.com/mcp"
       ]
     }
-  },
-  "model": "opus",
-	"env": {
-    "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/bash"
   }
 }
