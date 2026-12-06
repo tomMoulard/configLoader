@@ -62,9 +62,20 @@ Host *
     GSSAPIAuthentication yes
     ServerAliveInterval 30
     ServerAliveCountMax 2400
+    # 1password
+    # IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
     SetEnv TERM=xterm-256color
+    IdentityFile ~/.ssh/id_ed25519
     KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
 
 Host tm
-	user tm
-	hostname cyprin.eu
+    user tm
+    hostname cyprin.eu
+
+Host rtest
+    # The rtest container on tm: SSH jumps through tm to its port 2222.
+    hostname localhost
+    port 2222
+    user runner
+    proxyjump tm
+    hostkeyalias rtest-tm
