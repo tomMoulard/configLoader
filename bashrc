@@ -304,6 +304,7 @@ if [[ -d "${HOME}/.cargo/bin" ]]; then
 fi
 eval "$(zoxide init bash)" 2>/dev/null; alias cd='z' && export _ZO_DATA_DIR="${HOME}/.local/share/zoxide.db"
 export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init bash)"; fi
 # }}}
 # }}}
 
@@ -319,6 +320,7 @@ export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
 
 # nvim {{{1
 [ -d "${HOME}/.local/share/nvim/bin" ] && PATH="$PATH:${HOME}/.local/share/nvim/bin"
+[ -d "$HOME/.local/share/bob/nightly/bin" ] && PATH="$PATH:${HOME}/.local/share/bob/nightly/bin"
 
 # ghostty {{{1
 # Ghostty shell integration for Bash. This must be at the top of your bashrc!
