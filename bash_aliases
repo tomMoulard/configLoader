@@ -37,6 +37,7 @@ alias gti='git'
 alias h='history'
 alias ip='ip -c'
 alias ipy='ipython'
+alias python='python3'
 alias k='kubectl'
 alias l='ls -a'
 alias ll='ls -a -ll'
@@ -51,6 +52,7 @@ alias mkea='ma'
 alias mmdc='npx -p @mermaid-js/mermaid-cli mmdc'
 alias myip='curl http://ipecho.net/plain; echo'
 alias nvrc='cd $HOME/workspace/configLoader/config/nvim && $EDITOR $HOME/.config/nvim/init.lua'
+alias pip='pip3'
 alias qrcode='curl qrcode.show -d'
 alias reload='source $HOME/.bashrc'
 alias rsync='rsync --progress --partial --archive --compress --stats --executability --hard-links'
@@ -69,8 +71,9 @@ alias vim="nvim"
 alias vvrc='$EDITOR $HOME/workspace/configLoader/vimrc'
 alias wgetall='wget --execute="robots = off" --mirror --convert-links --no-parent --wait=5'
 alias xs='cd'
-alias yaegi='rlwrap yaegi'
 alias y='echo nice !'
+alias yaegi='rlwrap yaegi'
+alias cc="claude --dangerously-skip-permissions --allow-dangerously-skip-permissions"
 
 [ ! -f  "${HOME}/workspace/configLoader/complete_alias" ] && return
 
