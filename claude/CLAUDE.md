@@ -8,6 +8,8 @@ Since the communication between the agen and the human is hard, ask questions
 on things that are unclear about what the human cares about.
 AKA What do the agent not know about what the human wants?
 
+This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+
 ## Outbound messages
 
 Never send a message on your own. This covers Linear comments, pull request
