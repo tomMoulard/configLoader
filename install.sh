@@ -157,6 +157,9 @@ git config --global core.hooksPath "${PWD}/githooks"
 # opencode
 createLink opencode -d "${HOME}/.config/opencode"
 
+# git filters, see .gitattributes
+git config --local include.path ../gitfilters/gitconfig
+
 # claude
 createLink claude -d "${HOME}/.claude"
 

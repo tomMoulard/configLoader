@@ -1,0 +1,5 @@
+# Installers append machine specific lines to these files.
+# The strip-local filter (gitfilters/) keeps those lines out of git.
+bashrc filter=strip-local
+profile filter=strip-local
+gitconfig filter=strip-local

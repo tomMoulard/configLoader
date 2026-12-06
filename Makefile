@@ -8,6 +8,7 @@ test:
 	shellcheck -x -e SC2034,SC1090,SC1091 bashrc
 	shellcheck demo/entrypoint.sh
 	shellcheck githooks/post-commit
+	shellcheck gitfilters/strip-local.sh
 	shfmt -l -d bash* *.sh **/*.sh githooks/post-commit
 
 
