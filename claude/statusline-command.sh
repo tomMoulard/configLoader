@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Claude Code statusLine command
-# Shows: cyan model name + context usage + account rate-limit usage (when available).
+# Shows: cyan model name + context usage + account rate-limit usage (when available)
+# + the pull requests this session touched, as clickable (#N) links.
 
 input=$(cat)
 
@@ -26,5 +27,28 @@ if [ -n "$five" ] || [ -n "$week" ]; then
     [ -n "$week" ] && rate_str="${rate_str} wk:$(printf '%.0f' "$week")%"
 fi
 
-printf "%s%s%s%s%s\n" \
-    "$CYAN" "$model" "$ctx_str" "$rate_str" "$COLOR_OFF"
+# Pull requests touched by this session: the pr-link entries Claude Code
+# records, plus every PR URL or GitHub MCP pull_number in a tool call input.
+pr_str=""
+transcript=$(echo "$input" | jq -r '.transcript_path // empty')
+if [ -n "$transcript" ] && [ -f "$transcript" ]; then
+    prs=$(grep -E '"type":"pr-link"|github\.com/[^/"]+/[^/"]+/pull/[0-9]+|"pull_number"' "$transcript" 2>/dev/null |
+        jq -r '
+            if .type == "pr-link" then .prUrl
+            elif .type == "assistant" then
+                (.message.content // [])[]? | select(.type == "tool_use") | .input |
+                ( (tostring | scan("https://github\\.com/[^/\"\\s]+/[^/\"\\s]+/pull/[0-9]+")),
+                  (select(.owner? and .repo? and .pull_number?) |
+                      "https://github.com/\(.owner)/\(.repo)/pull/\(.pull_number)") )
+            else empty end' 2>/dev/null |
+        awk '!seen[tolower($0)]++')
+    ESC=$(printf '\033')
+    for url in $prs; do
+        num=${url##*/}
+        pr_str="${pr_str} ${ESC}]8;;${url}${ESC}\\(#${num})${ESC}]8;;${ESC}\\"
+    done
+    [ -n "$pr_str" ] && pr_str=" ${PURPLE}|${COLOR_OFF}${CYAN}${pr_str}"
+fi
+
+printf "%s%s%s%s%s%s\n" \
+    "$CYAN" "$model" "$ctx_str" "$rate_str" "$pr_str" "$COLOR_OFF"
