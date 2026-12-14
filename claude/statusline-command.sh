@@ -42,10 +42,18 @@ if [ -n "$transcript" ] && [ -f "$transcript" ]; then
                       "https://github.com/\(.owner)/\(.repo)/pull/\(.pull_number)") )
             else empty end' 2>/dev/null |
         awk '!seen[tolower($0)]++')
+    # Prefix each PR with its repository name when the PRs span several
+    # repositories, so (#2553) reads as (orchestrator#2553).
+    repo_count=$(printf '%s\n' "$prs" | awk -F/ 'NF { print tolower($5) }' | sort -u | wc -l)
     ESC=$(printf '\033')
     for url in $prs; do
         num=${url##*/}
-        pr_str="${pr_str} ${ESC}]8;;${url}${ESC}\\(#${num})${ESC}]8;;${ESC}\\"
+        label="#${num}"
+        if [ "$repo_count" -gt 1 ]; then
+            repo=${url%/pull/*}
+            label="${repo##*/}#${num}"
+        fi
+        pr_str="${pr_str} ${ESC}]8;;${url}${ESC}\\(${label})${ESC}]8;;${ESC}\\"
     done
     [ -n "$pr_str" ] && pr_str=" ${PURPLE}|${COLOR_OFF}${CYAN}${pr_str}"
 fi
